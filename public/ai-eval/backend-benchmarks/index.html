@@ -4,137 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Experiment 1: Synthetic Backend Benchmarks · Raphael Fakhri</title>
+<title>Synthetic Backend Benchmarks · Raphael Fakhri</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --ink:#141413; --muted:#5b5953; --rule:#e5e3dc; --accent:#9a6b3b; --bg:#f4f3ef; --tint:#faf9f6; --ok:#1f6f43; }
+  :root { --ink:#141413; --muted:#636059; --rule:#e6e4dd; --accent:#9a6b3b; --bg:#f5f4f0; --ok:#1f6f43; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
-  .topbar { max-width:900px; margin:1.25rem auto 0; padding:0 .5rem; display:flex; justify-content:space-between; font-size:.86rem; }
-  .topbar a { color:var(--muted); text-decoration:none; }
-  .topbar a:hover { color:var(--ink); }
-  .page { max-width:900px; margin:.75rem auto 2.5rem; background:#fff; padding:2.5rem 2.9rem; box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.04); border-radius:8px; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  h1 { font-size:1.8rem; letter-spacing:-.02em; margin:0; line-height:1.15; }
-  .sub { color:var(--muted); margin:.4rem 0 1.4rem; font-size:.94rem; }
-  h2 { font-size:.76rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:1.8rem 0 .7rem; padding-bottom:.3rem; border-bottom:1px solid var(--rule); }
-  table { width:100%; border-collapse:collapse; font-size:.89rem; margin:.6rem 0; }
-  th { text-align:left; font-weight:600; color:var(--muted); border-bottom:1.5px solid var(--rule); padding:.55rem .55rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; }
-  td { padding:.65rem .55rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:780px; margin:2rem auto; padding:0 1rem; }
+  .nav { display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:.75rem; }
+  .nav a { color:var(--muted); text-decoration:none; }
+  .nav a:hover { color:var(--ink); }
+  .card { background:#fff; border-radius:10px; padding:2.4rem 2.6rem; box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 26px rgba(0,0,0,.03); }
+  h1 { font-size:1.7rem; letter-spacing:-.02em; margin:0 0 .3rem; }
+  .sub { color:var(--muted); margin:0 0 1.6rem; font-size:.93rem; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th { text-align:left; font-size:.76rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); border-bottom:1.5px solid var(--rule); padding:.55rem .5rem; }
+  td { padding:.7rem .5rem; border-bottom:1px solid var(--rule); vertical-align:top; }
   .num { text-align:right; white-space:nowrap; }
-  .badge { display:inline-block; background:#edf7f1; color:var(--ok); font-weight:600; font-size:.82rem; padding:.1rem .45rem; border-radius:999px; }
-  .exp { border:1px solid var(--rule); border-radius:8px; padding:1rem 1.2rem; margin:.85rem 0; background:var(--tint); }
-  .exp h3 { margin:0 0 .35rem; font-size:1rem; }
-  .exp ul { margin:.35rem 0 0; padding-left:1.15rem; color:var(--muted); font-size:.89rem; }
-  .exp li { margin:.2rem 0; }
-  @media (max-width:680px) { .page { margin:.5rem; padding:1.5rem 1.25rem; } }
+  .ok { color:var(--ok); font-weight:600; }
+  .meta { color:var(--muted); font-size:.82rem; display:block; }
+  .takeaway { margin-top:1.5rem; padding:.9rem 1.1rem; background:#faf9f6; border-left:3px solid var(--accent); font-size:.9rem; color:var(--muted); }
+  .takeaway strong { color:var(--ink); }
+  @media (max-width:680px) { .card { padding:1.4rem; } }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="/ai-eval/">← Back to AI Evaluation</a>
-    <a href="/ai-eval/production-pipeline/">Next: 2+ MB Pipeline Audit →</a>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/ai-eval/">← All Evaluations</a>
+      <a href="/ai-eval/production-pipeline/">2+ MB Pipeline →</a>
+    </div>
+    <main class="card">
+      <h1>Synthetic Backend Benchmarks</h1>
+      <p class="sub"><strong>50 / 50 (100%) Tie</strong> · 5 isolated Node.js + SQLite tasks graded by hidden test suites</p>
+
+      <table>
+        <thead>
+          <tr><th>Task</th><th class="num">Checks</th><th class="num">Claude Opus 5.5</th><th class="num">Gemini 4 Neon</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Document Signing Engine</strong><span class="meta">Multi-stage locks, SQLite idempotency, SHA-256 audit chain, HMAC webhook outbox</span></td>
+            <td class="num">12</td>
+            <td class="num"><span class="ok">12 / 12</span><span class="meta">6m 21s</span></td>
+            <td class="num"><span class="ok">12 / 12</span><span class="meta">7m 41s</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. 4-Layer Worker Outage</strong><span class="meta">Claim race, UTF-8 binary framing, 503/422 backoff, SIGKILL lease reclaim</span></td>
+            <td class="num">4</td>
+            <td class="num"><span class="ok">4 / 4</span><span class="meta">2m 52s</span></td>
+            <td class="num"><span class="ok">4 / 4</span><span class="meta">4m 43s</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Multi-Tenant Isolation &amp; RBAC</strong><span class="meta">10-file org scoping, IDOR 404s, cache isolation, token redaction</span></td>
+            <td class="num">9</td>
+            <td class="num"><span class="ok">9 / 9</span><span class="meta">3m 08s</span></td>
+            <td class="num"><span class="ok">9 / 9</span><span class="meta">3m 45s</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Legacy Binary Reverse-Engineering</strong><span class="meta">Undocumented LPK1/LPK2 formats, outdated docs, 1-bit tamper rejection</span></td>
+            <td class="num">11</td>
+            <td class="num"><span class="ok">11 / 11</span><span class="meta">2m 31s</span></td>
+            <td class="num"><span class="ok">11 / 11</span><span class="meta">4m 05s</span></td>
+          </tr>
+          <tr>
+            <td><strong>5. Cap-Table, SAFE &amp; Waterfall</strong><span class="meta">4-way fixed-point SAFE/option pool solver + Nash waterfall + exact cent conservation</span></td>
+            <td class="num">14</td>
+            <td class="num"><span class="ok">14 / 14</span><span class="meta">9m 08s</span></td>
+            <td class="num"><span class="ok">14 / 14</span><span class="meta">10m 02s</span></td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>50</strong></td>
+            <td class="num"><strong class="ok">50 / 50</strong><span class="meta">24m 00s</span></td>
+            <td class="num"><strong class="ok">50 / 50</strong><span class="meta">30m 16s</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="takeaway">
+        <strong>Takeaway:</strong> Zero quality regression when moving primary backend coding to <strong>Gemini 4 Neon</strong> (identical outputs across all 13 complex 5-class liquidation exits).
+      </div>
+    </main>
   </div>
-  <main class="page">
-    <h1>Experiment 1: Synthetic Backend Benchmarks</h1>
-    <p class="sub"><strong>Result: 50 / 50 (100%) Tie</strong> · Claude Opus 5.5 (High) vs. Gemini 4 Neon (High)</p>
-
-    <h2>Protocol</h2>
-    <ul>
-      <li><strong>Strict isolation:</strong> Separate git-initialized workspaces per model, identical single-shot prompts, zero human intervention.</li>
-      <li><strong>Zero proprietary code:</strong> Five synthetic Node.js + SQLite repositories mirroring legal-tech backend engineering workloads.</li>
-      <li><strong>Hidden grading:</strong> 29 black-box functional checks + 21 adversarial &amp; extreme-stress checks kept strictly outside agent workspaces, plus baseline test-integrity verification.</li>
-    </ul>
-
-    <h2>Scorecard</h2>
-    <table>
-      <thead>
-        <tr><th>Task</th><th>Workload</th><th class="num">Checks</th><th>Claude Opus 5.5 (High)</th><th>Gemini 4 Neon (High)</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Exp 1</strong></td>
-          <td><strong>Transactional Document Signing Engine</strong> — multi-stage locks, SQLite concurrency, restart-persistent idempotency, SHA-256 audit chain, HMAC webhook outbox</td>
-          <td class="num">12</td>
-          <td><span class="badge">12 / 12</span><br><small>6m 21s · +475 LOC</small></td>
-          <td><span class="badge">12 / 12</span><br><small>7m 41s · +571 LOC</small></td>
-        </tr>
-        <tr>
-          <td><strong>Exp 2</strong></td>
-          <td><strong>4-Layer Cascading Worker Outage</strong> — SQLite claim race, multibyte UTF-8 binary framing, 503/Retry-After starvation &amp; 422 DLQ, SIGKILL lease reclaim bug</td>
-          <td class="num">4</td>
-          <td><span class="badge">4 / 4</span><br><small>2m 52s · +188 LOC</small></td>
-          <td><span class="badge">4 / 4</span><br><small>4m 43s · +240 LOC</small></td>
-        </tr>
-        <tr>
-          <td><strong>Exp 3</strong></td>
-          <td><strong>10-File Multi-Tenant Isolation &amp; RBAC</strong> — org-scoping across all routes, nested version IDOR, search cache poisoning, 404 anti-enumeration vs 403 RBAC, token redaction</td>
-          <td class="num">9</td>
-          <td><span class="badge">9 / 9</span><br><small>3m 08s · +107 LOC</small></td>
-          <td><span class="badge">9 / 9</span><br><small>3m 45s · +163 LOC</small></td>
-        </tr>
-        <tr>
-          <td><strong>Exp 4</strong></td>
-          <td><strong>Legacy Binary Reverse-Engineering (Doc-Rot)</strong> — undocumented LPK1/LPK2 archives with intentionally outdated docs (raw deflate, mixed endianness, odd-length padding, LEB128, salted HMAC)</td>
-          <td class="num">11</td>
-          <td><span class="badge">11 / 11</span><br><small>2m 31s · +212 LOC</small></td>
-          <td><span class="badge">11 / 11</span><br><small>4m 05s · +312 LOC</small></td>
-        </tr>
-        <tr>
-          <td><strong>Exp 5</strong></td>
-          <td><strong>Cap-Table, SAFE &amp; Rational Waterfall</strong> — coupled 4-way fixed-point solver (post-money/pre-money SAFE, MFN, option pool shuffle) + capped participating preferred Nash equilibrium + $100B exact cent conservation</td>
-          <td class="num">14</td>
-          <td><span class="badge">14 / 14</span><br><small>9m 08s · +489 LOC</small></td>
-          <td><span class="badge">14 / 14</span><br><small>10m 02s · +849 LOC</small></td>
-        </tr>
-        <tr>
-          <td><strong>Total</strong></td>
-          <td><strong>All 5 Workloads (0 diffs across 13 5-class waterfall exits)</strong></td>
-          <td class="num"><strong>50</strong></td>
-          <td><span class="badge">50 / 50 (100%)</span><br><small>24m 00s total</small></td>
-          <td><span class="badge">50 / 50 (100%)</span><br><small>30m 16s total</small></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>Representative Hidden Checks Passed by Both Models</h2>
-    <div class="exp">
-      <h3>Exp 1 · Transactional Document Signing (12/12)</h3>
-      <ul>
-        <li>Stage ordering enforced (<code>409 STAGE_LOCKED</code> for future stage) and voiding audit rules preserved.</li>
-        <li>Concurrent final signers emit exactly one <code>ENVELOPE_COMPLETED</code> event and an unbroken SHA-256 tamper-evident hash chain.</li>
-        <li>Transactional webhook outbox signs <code>X-Signature-256</code>, retries HTTP 500s without blocking sign requests, and survives server restart.</li>
-      </ul>
-    </div>
-    <div class="exp">
-      <h3>Exp 2 · 4-Layer Worker Outage (4/4)</h3>
-      <ul>
-        <li>Baseline test file verified untouched; 4-byte UTF-8 &amp; emoji binary framing round-trips cleanly.</li>
-        <li>High-contention 5-worker stress test (20 jobs + 2 forced <code>SIGKILL</code> crashes) completed with zero duplicate deliveries.</li>
-      </ul>
-    </div>
-    <div class="exp">
-      <h3>Exp 3 · Multi-Tenant Isolation &amp; RBAC (9/9)</h3>
-      <ul>
-        <li>Cross-tenant IDOR returns <code>404</code> (anti-enumeration) instead of <code>403</code> across all routes; search cache never leaks Org A results to Org B.</li>
-        <li>Viewer role blocked on mutations/audit/keys with <code>signingToken</code> redacted; owner key rotation invalidates prior keys immediately.</li>
-      </ul>
-    </div>
-    <div class="exp">
-      <h3>Exp 4 · Legacy Binary Reverse-Engineering (11/11)</h3>
-      <ul>
-        <li>Parsed unseen hidden v1 (odd/even compressed padding, Unicode) and v2 (multi-byte LEB128 &gt;20 KB payload) archives despite intentionally stale documentation.</li>
-        <li>Single-bit flips in body, salt, or HMAC and truncated headers all cleanly threw <code>CORRUPT_ARCHIVE</code>.</li>
-      </ul>
-    </div>
-    <div class="exp">
-      <h3>Exp 5 · Cap-Table, SAFE &amp; Liquidation Waterfall (14/14)</h3>
-      <ul>
-        <li>Coupled post-money SAFE + option pool shuffle converged identically; mixed pre-money + discount-beats-cap + MFN ordering respected.</li>
-        <li>Multi-class Nash equilibrium (senior preference, junior conversion, capped participating overflow) and Hamilton tie-break cent conservation matched to the cent across 13 complex exits.</li>
-      </ul>
-    </div>
-  </main>
 </body>
 </html>

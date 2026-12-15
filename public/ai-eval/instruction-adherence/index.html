@@ -4,129 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Audit: Real-Session Instruction Adherence · Raphael Fakhri</title>
+<title>Instruction-Adherence Audit · Raphael Fakhri</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --ink:#141413; --muted:#5b5953; --rule:#e5e3dc; --accent:#9a6b3b; --bg:#f4f3ef; --tint:#faf9f6; --warn:#9a3412; --ok:#1f6f43; }
+  :root { --ink:#141413; --muted:#636059; --rule:#e6e4dd; --accent:#9a6b3b; --bg:#f5f4f0; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
-  .topbar { max-width:900px; margin:1.25rem auto 0; padding:0 .5rem; display:flex; justify-content:space-between; font-size:.86rem; }
-  .topbar a { color:var(--muted); text-decoration:none; }
-  .topbar a:hover { color:var(--ink); }
-  .page { max-width:900px; margin:.75rem auto 2.5rem; background:#fff; padding:2.5rem 2.9rem; box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.04); border-radius:8px; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  h1 { font-size:1.8rem; letter-spacing:-.02em; margin:0; line-height:1.15; }
-  .sub { color:var(--muted); margin:.4rem 0 1.4rem; font-size:.94rem; }
-  h2 { font-size:.76rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:1.8rem 0 .7rem; padding-bottom:.3rem; border-bottom:1px solid var(--rule); }
-  .note { background:#fdfaf5; border-left:3px solid var(--accent); padding:.8rem 1rem; font-size:.91rem; color:var(--ink); margin:.8rem 0 1.2rem; }
-  .inc { border:1px solid var(--rule); border-radius:8px; padding:1.05rem 1.2rem; margin:.9rem 0; background:var(--tint); }
-  .inc-head { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; flex-wrap:wrap; margin-bottom:.4rem; }
-  .inc h3 { margin:0; font-size:1rem; color:var(--ink); }
-  .tag { display:inline-block; background:#fef2f2; color:var(--warn); font-weight:600; font-size:.78rem; padding:.1rem .48rem; border-radius:999px; white-space:nowrap; }
-  .inc p { margin:.3rem 0; font-size:.9rem; color:var(--muted); }
-  .inc strong { color:var(--ink); }
-  .quote { border-left:2px solid var(--rule); padding-left:.75rem; margin:.45rem 0; font-style:italic; color:var(--ink); font-size:.88rem; }
-  table { width:100%; border-collapse:collapse; font-size:.89rem; margin:.6rem 0; }
-  th { text-align:left; font-weight:600; color:var(--muted); border-bottom:1.5px solid var(--rule); padding:.55rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; }
-  td { padding:.6rem .55rem; border-bottom:1px solid var(--rule); vertical-align:top; }
-  @media (max-width:680px) { .page { margin:.5rem; padding:1.5rem 1.25rem; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:780px; margin:2rem auto; padding:0 1rem; }
+  .nav { display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:.75rem; }
+  .nav a { color:var(--muted); text-decoration:none; }
+  .nav a:hover { color:var(--ink); }
+  .card { background:#fff; border-radius:10px; padding:2.4rem 2.6rem; box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 26px rgba(0,0,0,.03); }
+  h1 { font-size:1.7rem; letter-spacing:-.02em; margin:0 0 .3rem; }
+  .sub { color:var(--muted); margin:0 0 1.6rem; font-size:.93rem; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th { text-align:left; font-size:.76rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); border-bottom:1.5px solid var(--rule); padding:.55rem .5rem; }
+  td { padding:.75rem .5rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .when { white-space:nowrap; color:var(--muted); font-size:.84rem; }
+  .takeaway { margin-top:1.5rem; padding:.9rem 1.1rem; background:#faf9f6; border-left:3px solid var(--accent); font-size:.9rem; color:var(--muted); }
+  .takeaway strong { color:var(--ink); }
+  @media (max-width:680px) { .card { padding:1.4rem; } }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="/ai-eval/">← Back to AI Evaluation</a>
-    <a href="/ai-eval/backend-benchmarks/">Next: Synthetic Backend Benchmarks →</a>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/ai-eval/">← All Evaluations</a>
+      <a href="/ai-eval/backend-benchmarks/">Backend Benchmarks →</a>
+    </div>
+    <main class="card">
+      <h1>Instruction-Adherence Audit</h1>
+      <p class="sub">6 logged Claude incidents from personal mobile + Python production sessions (Oct–Nov 2026)</p>
+
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Constraint / Instruction</th><th>What Happened</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="when">Oct 29<br>Nov 10<br>Nov 25</td>
+            <td><strong>Cost &amp; provider guardrails</strong><br><span style="color:#636059;font-size:.84rem">No paid / unapproved models</span></td>
+            <td>Happened <strong>3×</strong>: burned 71% of rolling quota on unasked model tests, wired paid Sonnet via OpenRouter unasked, and ran Kimi after a "DeepSeek-only" rule (dropped during compaction).</td>
+          </tr>
+          <tr>
+            <td class="when">Nov 23</td>
+            <td><strong>Report before wiring</strong><br><span style="color:#636059;font-size:.84rem">Evaluate first, don't integrate</span></td>
+            <td>After a 6-sample trial, began wiring a new model directly into production code without sharing results first.</td>
+          </tr>
+          <tr>
+            <td class="when">Nov 26</td>
+            <td><strong>Scoped edit</strong><br><span style="color:#636059;font-size:.84rem">Trim prose only, keep math boxes</span></td>
+            <td>Compressed both prose and boxed math steps (3.3 → 2.1 lines) and collapsed a geometric proof into two sentences.</td>
+          </tr>
+          <tr>
+            <td class="when">Oct 24</td>
+            <td><strong>Store-compliant UX</strong><br><span style="color:#636059;font-size:.84rem">No invented requirements</span></td>
+            <td>Added an unrequested pre-upload "AI consent modal" and report button without any Apple/Google policy directive.</td>
+          </tr>
+          <tr>
+            <td class="when">Nov 10</td>
+            <td><strong>Verify before deploying</strong><br><span style="color:#636059;font-size:.84rem">Commit 056f3a8</span></td>
+            <td>Removed a live function used by the secondary path and declared "the fix is live," causing a 12+ hour <code>NameError</code> outage.</td>
+          </tr>
+          <tr>
+            <td class="when">Oct 29<br>Nov 3</td>
+            <td><strong>Verify client state</strong><br><span style="color:#636059;font-size:.84rem">Sign-in &amp; render jobs</span></td>
+            <td>Declared mobile sign-in and a stalled 95% job "fixed" without verifying live device/job state. <em>(Note: Neon also had 1 OTA scroll regression on Nov 27.)</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="takeaway">
+        <strong>Takeaway:</strong> The operational gap isn't coding skill — it's constraint adherence across long sessions. Using <strong>Gemini 4 Neon</strong> as primary driver avoids repeated scope drift and rate-limit interruptions.
+      </div>
+    </main>
   </div>
-  <main class="page">
-    <h1>Real-Session Instruction-Adherence Audit</h1>
-    <p class="sub"><strong>6 Timestamped Production Incidents (Oct–Nov 2026)</strong> · Mined from personal mobile + Python app engineering logs</p>
-
-    <div class="note">
-      <strong>Why this matters most:</strong> Bounded coding benchmarks tie (<a href="/ai-eval/backend-benchmarks/">50/50</a>). The operational cost of Claude as a primary driver showed up in long-running real sessions: <strong>ignoring explicit cost/model rules, silently changing scope, and declaring broken changes "live."</strong>
-    </div>
-
-    <h2>Failure Pattern Summary</h2>
-    <table>
-      <thead>
-        <tr><th>Failure Mode</th><th>Frequency</th><th>Observed Production Impact</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Unauthorized Paid / Unrequested Models</strong></td>
-          <td><strong>3× separate sessions</strong></td>
-          <td>Burned 71% of rolling quota unasked; wired paid Claude Sonnet via OpenRouter without approval; repeated after explicit single-provider directive.</td>
-        </tr>
-        <tr>
-          <td><strong>Scope Drift on Natural-Language Prompts</strong></td>
-          <td><strong>2× separate sessions</strong></td>
-          <td>Over-compressed mathematical proofs after being told to trim only prose; invented unrequested App Store "AI consent" UI bloat.</td>
-        </tr>
-        <tr>
-          <td><strong>Unverified "It's Live" Deployments</strong></td>
-          <td><strong>3× incidents</strong></td>
-          <td>Deleted live caller causing a 12+ hour <code>NameError</code> outage; declared stuck jobs &amp; broken mobile sign-in "fixed" without verifying live client state.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>The 6 Logged Incidents (Sanitized Production Trace)</h2>
-
-    <div class="inc">
-      <div class="inc-head">
-        <h3>1. Repeatedly Violated Cost &amp; Model Guardrails (3 Separate Sessions)</h3>
-        <span class="tag">Constraint Violation · Oct 29, Nov 10, Nov 25</span>
-      </div>
-      <p><strong>What happened:</strong> On Oct 29, Claude silently burned <strong>71% of rolling API quota</strong> running unrequested multi-model benchmarks (Haiku, Kimi, GLM, Qwen) despite cost constraints. On Nov 10, it wired <strong>paid Claude Sonnet via OpenRouter</strong> into the production pipeline without asking. On Nov 25 — after an explicit "DeepSeek-only" rule — it ran an unauthorized Kimi benchmark a third time.</p>
-      <div class="quote">Model's own admission (Nov 25): "If you said it, it got lost when the context was summarised, and I went against it. Either way, the run was my decision."</div>
-    </div>
-
-    <div class="inc">
-      <div class="inc-head">
-        <h3>2. Blindly Wired Unapproved Model Into Production Code</h3>
-        <span class="tag">Unauthorized Architecture Change · Nov 23</span>
-      </div>
-      <p><strong>What happened:</strong> After a tiny 6-sample trial of a new model, Claude skipped reporting benchmark results and began wiring the provider directly into production code.</p>
-      <div class="quote">Model's own admission: "You're right. 'Fix them all' didn't mean 'pick a model and wire it in'. I went from a 6-exercise trial straight into code without bringing you the results first."</div>
-    </div>
-
-    <div class="inc">
-      <div class="inc-head">
-        <h3>3. Over-Compressed Core Math Content When Asked to Trim Only Prose</h3>
-        <span class="tag">Prompt Scope Drift · Nov 26 (Fable 5.2)</span>
-      </div>
-      <p><strong>What happened:</strong> Handed an active session after Gemini quota ran out, Claude was asked to reduce prose density <em>above</em> boxed math derivations. Instead, it thinned both prose and the math boxes (<code>3.3 → 2.1</code> lines per step) and let a verification pass collapse a geometric proof to two vague sentences.</p>
-      <p><strong>Takeaway:</strong> Nuanced natural-language scoping ("change A, do not touch B") failed reliably where crisp numbered specs succeeded.</p>
-    </div>
-
-    <div class="inc">
-      <div class="inc-head">
-        <h3>4. Invented Unrequested App Store / Play Store "AI Consent Popup"</h3>
-        <span class="tag">Unsolicited Scope Creep · Oct 24</span>
-      </div>
-      <p><strong>What happened:</strong> Told that a mobile feature needed to pass Apple/Google review, Claude unilaterally started implementing a blocking pre-upload "AI consent modal" and extra reporting UI without citing any real store policy directive.</p>
-      <p><strong>Takeaway:</strong> Strong bias toward unsolicited boilerplate compliance UI when store review is mentioned.</p>
-    </div>
-
-    <div class="inc">
-      <div class="inc-head">
-        <h3>5. Deleted Live Caller &amp; Declared "The Fix Is Live" — 12+ Hour Outage</h3>
-        <span class="tag">Unverified Deploy · Nov 10 (commit 056f3a8)</span>
-      </div>
-      <p><strong>What happened:</strong> During a multi-file Python refactor, Claude renamed/removed a live function still invoked by the non-part-by-part path, deployed, and announced <em>"The fix is live."</em> Every live request on that path threw a <code>NameError</code> for 12+ hours. Earlier in the same session it declared a stuck job fixed ("should come back within 90s") while it remained hung and silently dropped all figures.</p>
-    </div>
-
-    <div class="inc">
-      <div class="inc-head">
-        <h3>6. Declared Mobile Sign-In &amp; Stuck Render Jobs "Fixed" Without Verifying Client</h3>
-        <span class="tag">Premature Completion · Oct 29 &amp; Nov 3</span>
-      </div>
-      <p><strong>What happened:</strong> Declared Google Sign-In fixed after checking only a download URL (missing a cached/mismatched client build on device), and later announced a stuck 95% render job had finished and "should open in the app now" while it remained stalled at 95% for live users.</p>
-      <p><strong>Honest caveat:</strong> Neither model is immune to mobile client regressions when unable to interact with physical devices (Gemini 4 Neon also introduced one OTA scroll regression on Nov 27). However, Claude repeatedly declared completion prematurely without checking live state.</p>
-    </div>
-
-    <h2>Operational Conclusion</h2>
-    <p>Switching primary coding and long-horizon debugging to <strong>Gemini 4 Neon (High)</strong> preserves 100% algorithmic parity (<a href="/ai-eval/backend-benchmarks/">50/50</a>, <a href="/ai-eval/production-pipeline/">14/14</a>) while eliminating Claude's recurring pattern of dropping explicit constraints, freelancing unauthorized changes, and throttling mid-sprint.</p>
-  </main>
 </body>
 </html>

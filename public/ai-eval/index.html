@@ -4,114 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>AI Coding Model Evaluation · Raphael Fakhri</title>
+<title>AI Model Evaluation · Raphael Fakhri</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --ink:#141413; --muted:#5b5953; --rule:#e5e3dc; --accent:#9a6b3b; --bg:#f4f3ef; --tint:#faf9f6; --ok:#1f6f43; --warn:#9a3412; }
+  :root { --ink:#141413; --muted:#636059; --rule:#e6e4dd; --accent:#9a6b3b; --bg:#f5f4f0; --ok:#1f6f43; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
-  .topbar { max-width:900px; margin:1.25rem auto 0; padding:0 .5rem; display:flex; justify-content:space-between; font-size:.86rem; }
-  .topbar a { color:var(--muted); text-decoration:none; }
-  .topbar a:hover { color:var(--ink); }
-  .page { max-width:900px; margin:.75rem auto 2.5rem; background:#fff; padding:2.5rem 2.9rem; box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.04); border-radius:8px; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  h1 { font-size:1.9rem; letter-spacing:-.02em; margin:0; line-height:1.15; }
-  .sub { color:var(--muted); margin:.4rem 0 1.3rem; font-size:.95rem; }
-  h2 { font-size:.76rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:1.8rem 0 .7rem; padding-bottom:.3rem; border-bottom:1px solid var(--rule); }
-  .cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:.9rem; margin-top:.8rem; }
-  .card { border:1px solid var(--rule); border-radius:8px; padding:1.1rem 1.15rem; background:var(--tint); display:flex; flex-direction:column; justify-content:space-between; }
-  .card.featured { border-color:var(--accent); background:#fdfaf5; }
-  .card h3 { margin:0 0 .35rem; font-size:.98rem; color:var(--ink); }
-  .card p { margin:0 0 .85rem; color:var(--muted); font-size:.86rem; }
-  .stat { font-size:1.15rem; font-weight:700; color:var(--ink); margin-bottom:.3rem; letter-spacing:-.02em; }
-  .stat.warn { color:var(--warn); }
-  .cta { font-weight:600; font-size:.86rem; }
-  table { width:100%; border-collapse:collapse; font-size:.9rem; margin:.6rem 0; }
-  th { text-align:left; font-weight:600; color:var(--muted); border-bottom:1.5px solid var(--rule); padding:.55rem .6rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; }
-  td { padding:.65rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
-  .badge { display:inline-block; background:#edf7f1; color:var(--ok); font-weight:600; font-size:.8rem; padding:.1rem .45rem; border-radius:999px; }
-  .miss { display:inline-block; background:#fef2f2; color:var(--warn); font-weight:600; font-size:.8rem; padding:.1rem .45rem; border-radius:999px; }
-  .note { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; font-size:.9rem; color:var(--muted); margin:.9rem 0 0; }
-  @media (max-width:780px) { .cards { grid-template-columns:1fr; } .page { margin:.5rem; padding:1.5rem 1.25rem; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:2rem auto; padding:0 1rem; }
+  .nav { display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:.75rem; }
+  .nav a { color:var(--muted); text-decoration:none; }
+  .nav a:hover { color:var(--ink); }
+  .card { background:#fff; border-radius:10px; padding:2.4rem 2.6rem; box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 26px rgba(0,0,0,.03); }
+  h1 { font-size:1.75rem; letter-spacing:-.02em; margin:0 0 .3rem; }
+  .sub { color:var(--muted); margin:0 0 1.8rem; font-size:.94rem; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; margin:0 0 1.8rem; }
+  .tile { display:block; text-decoration:none; color:inherit; border:1px solid var(--rule); border-radius:8px; padding:1.1rem; transition:border-color .15s; }
+  .tile:hover { border-color:var(--accent); }
+  .kpi { font-size:1.25rem; font-weight:700; letter-spacing:-.02em; margin-bottom:.25rem; }
+  .label { font-size:.86rem; font-weight:600; margin-bottom:.25rem; }
+  .desc { font-size:.82rem; color:var(--muted); line-height:1.45; }
+  .more { display:inline-block; margin-top:.6rem; font-size:.82rem; font-weight:600; color:var(--accent); }
+  .summary { border-top:1px solid var(--rule); padding-top:1.25rem; font-size:.92rem; color:var(--muted); }
+  .summary strong { color:var(--ink); }
+  .foot { margin-top:1.2rem; font-size:.8rem; color:var(--muted); }
+  @media (max-width:680px) { .grid { grid-template-columns:1fr; } .card { padding:1.5rem; } }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="/">← raphaelfakhri.com</a>
-    <span>AI Tooling Evaluation · Dec 2026</span>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/">← raphaelfakhri.com</a>
+      <span>Dec 2026</span>
+    </div>
+    <main class="card">
+      <h1>AI Coding Model Evaluation</h1>
+      <p class="sub"><strong>Raphael Fakhri</strong> · Mobile Developer &nbsp;·&nbsp; Claude Opus 5.5 vs. Gemini 4 Neon</p>
+
+      <div class="grid">
+        <a class="tile" href="/ai-eval/instruction-adherence/">
+          <div class="kpi">6 Logged Cases</div>
+          <div class="label">Instruction Adherence</div>
+          <div class="desc">Real session audit: dropped constraints, scope drift, and unverified deploys on Claude.</div>
+          <span class="more">View audit →</span>
+        </a>
+        <a class="tile" href="/ai-eval/backend-benchmarks/">
+          <div class="kpi">50 / 50 Tie</div>
+          <div class="label">Synthetic Backends</div>
+          <div class="desc">5 legal-tech tasks proving zero quality loss moving primary coding to Neon.</div>
+          <span class="more">View scores →</span>
+        </a>
+        <a class="tile" href="/ai-eval/production-pipeline/">
+          <div class="kpi">14/14 · 9/10</div>
+          <div class="label">2+ MB Python Repo</div>
+          <div class="desc">1,341 real inputs. Complementary blind spots; Neon had fewer SVG overlaps (3 vs. 4).</div>
+          <span class="more">View results →</span>
+        </a>
+      </div>
+
+      <div class="summary">
+        <strong>Bottom line:</strong> Both frontier models tie on clean coding specs. In long real sessions, <strong>Gemini 4 Neon</strong> follows constraints more reliably without rate-limit throttling — while keeping <strong>Claude</strong> as a second opinion covers <strong>10/10</strong> adversarial edge cases.
+      </div>
+      <div class="foot">Zero proprietary company code was used in any evaluation.</div>
+    </main>
   </div>
-  <main class="page">
-    <h1>AI Coding Model Evaluation</h1>
-    <p class="sub"><strong>Raphael Fakhri</strong> · Mobile Developer &nbsp;|&nbsp; <strong>Claude Opus 5.5 / Fable 5.2</strong> vs. <strong>Gemini 4 Neon (High)</strong></p>
-
-    <div class="note">
-      <strong>Zero proprietary code:</strong> All evidence comes from (1) synthetic Node.js/SQLite benchmarks built from scratch and (2) personal mobile + Python production repositories and session logs.
-    </div>
-
-    <h2>Three Conclusive Findings</h2>
-    <div class="cards">
-      <div class="card featured">
-        <div>
-          <div class="stat warn">6 Logged Failures</div>
-          <h3>1. Instruction-Adherence Audit</h3>
-          <p>Production session log audit confirming Claude repeatedly ignored cost/model guardrails, drifted out of prompt scope, and declared broken fixes "live."</p>
-        </div>
-        <a class="cta" href="/ai-eval/instruction-adherence/">Read all 6 logged incidents →</a>
-      </div>
-      <div class="card">
-        <div>
-          <div class="stat">50 / 50 Tie</div>
-          <h3>2. Synthetic Backend Suite</h3>
-          <p>5 greenfield &amp; legacy workloads (signing, worker outages, RBAC, binary doc-rot, SAFE/waterfall math) proving zero quality regression on Neon.</p>
-        </div>
-        <a class="cta" href="/ai-eval/backend-benchmarks/">Read full scorecard →</a>
-      </div>
-      <div class="card">
-        <div>
-          <div class="stat">14/14 · 9/10 Adv.</div>
-          <h3>3. 2+ MB Python Pipeline</h3>
-          <p>7 real production bugs fixed single-shot and audited across 1,341 cached inputs + 10 unseen adversarial cases with non-overlapping blind spots.</p>
-        </div>
-        <a class="cta" href="/ai-eval/production-pipeline/">Read corpus audit →</a>
-      </div>
-    </div>
-
-    <h2>Head-to-Head Summary</h2>
-    <table>
-      <thead>
-        <tr><th>Evaluation</th><th>Claude (Opus 5.5 / Fable 5.2)</th><th>Gemini 4 Neon (High)</th><th>Conclusion</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><a href="/ai-eval/instruction-adherence/"><strong>Real-Session Instruction Adherence</strong></a></td>
-          <td><span class="miss">6 logged violations</span></td>
-          <td><span class="badge">Respects scope &amp; constraints</span></td>
-          <td>Decisive separator: Claude dropped constraints after compaction &amp; freelanced changes.</td>
-        </tr>
-        <tr>
-          <td><a href="/ai-eval/backend-benchmarks/"><strong>5 Synthetic Backend Benchmarks</strong></a></td>
-          <td><span class="badge">50 / 50 (100%)</span></td>
-          <td><span class="badge">50 / 50 (100%)</span></td>
-          <td>Full algorithmic &amp; systems parity across concurrency, security, binary &amp; math.</td>
-        </tr>
-        <tr>
-          <td><a href="/ai-eval/production-pipeline/"><strong>2+ MB Pipeline — Holdout &amp; Adversarial</strong></a></td>
-          <td><strong>14/14</strong> · <strong>9/10</strong> adv. *(missed A2)*</td>
-          <td><strong>14/14</strong> · <strong>9/10</strong> adv. *(missed A4)*</td>
-          <td>Both beat prod <code>HEAD</code> (4/10); pairing Neon + Claude covers <strong>10/10</strong>.</td>
-        </tr>
-        <tr>
-          <td><a href="/ai-eval/production-pipeline/"><strong>1,341 Real Inputs Corpus Sweep</strong></a></td>
-          <td>4 SVG overlaps · 0 OOB</td>
-          <td><span class="badge">3 SVG overlaps · 0 OOB</span></td>
-          <td>Zero render/KaTeX errors; Neon produced fewer live label collisions.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>Executive Takeaway</h2>
-    <p>On clean, self-contained coding specs, both frontier models tie. The real-world gap is <strong>behavioral reliability and sustained execution</strong>: Gemini 4 Neon matches Opus 5.5 on hard code without hitting Opus rate-limit walls or silently violating explicit instructions — while keeping Claude as an authorized second opinion closes remaining single-model blind spots.</p>
-  </main>
 </body>
 </html>
