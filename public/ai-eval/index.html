@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Coding Model Evaluation · Raphael Fakhri</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#141413; --muted:#5b5953; --rule:#e5e3dc; --accent:#9a6b3b; --bg:#f4f3ef; --tint:#faf9f6; --ok:#1f6f43; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
+  .topbar { max-width:860px; margin:1.25rem auto 0; padding:0 .5rem; display:flex; justify-content:space-between; font-size:.86rem; }
+  .topbar a { color:var(--muted); text-decoration:none; }
+  .topbar a:hover { color:var(--ink); }
+  .page { max-width:860px; margin:.75rem auto 2.5rem; background:#fff; padding:2.5rem 2.9rem; box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.04); border-radius:8px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  h1 { font-size:1.9rem; letter-spacing:-.02em; margin:0; line-height:1.15; }
+  .sub { color:var(--muted); margin:.4rem 0 1.4rem; font-size:.95rem; }
+  h2 { font-size:.76rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:1.8rem 0 .7rem; padding-bottom:.3rem; border-bottom:1px solid var(--rule); }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:.8rem; }
+  .card { border:1px solid var(--rule); border-radius:8px; padding:1.2rem 1.3rem; background:var(--tint); display:flex; flex-direction:column; justify-content:space-between; }
+  .card h3 { margin:0 0 .35rem; font-size:1.05rem; color:var(--ink); }
+  .card p { margin:0 0 .9rem; color:var(--muted); font-size:.9rem; }
+  .stat { font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:.35rem; letter-spacing:-.02em; }
+  .cta { font-weight:600; font-size:.9rem; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; margin:.6rem 0; }
+  th { text-align:left; font-weight:600; color:var(--muted); border-bottom:1.5px solid var(--rule); padding:.55rem .6rem; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; }
+  td { padding:.65rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .badge { display:inline-block; background:#edf7f1; color:var(--ok); font-weight:600; font-size:.82rem; padding:.1rem .48rem; border-radius:999px; }
+  .note { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; font-size:.9rem; color:var(--muted); margin:1rem 0 0; }
+  @media (max-width:680px) { .cards { grid-template-columns:1fr; } .page { margin:.5rem; padding:1.5rem 1.25rem; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/">← raphaelfakhri.com</a>
+    <span>AI Tooling Evaluation · Dec 2026</span>
+  </div>
+  <main class="page">
+    <h1>AI Coding Model Evaluation</h1>
+    <p class="sub"><strong>Raphael Fakhri</strong> · Mobile Developer &nbsp;|&nbsp; Blind head-to-head tests: <strong>Claude Opus 5.5 (High)</strong> vs. <strong>Gemini 4 Neon (High)</strong></p>
+
+    <div class="note">
+      <strong>Zero proprietary code:</strong> Experiment 1 uses 100% synthetic Node.js + SQLite repositories built from scratch. Experiment 2 uses a personal 2+ MB Python production pipeline on isolated git worktrees.
+    </div>
+
+    <h2>Conclusive Experiments</h2>
+    <div class="cards">
+      <div class="card">
+        <div>
+          <div class="stat">50 / 50 vs. 50 / 50</div>
+          <h3>1. Synthetic Backend Benchmarks</h3>
+          <p>5 greenfield &amp; legacy workloads (transactional signing, worker outages, multi-tenant RBAC, binary reverse-engineering, SAFE/waterfall math) graded by hidden suites.</p>
+        </div>
+        <a class="cta" href="/ai-eval/backend-benchmarks/">Read full scorecard &amp; checks →</a>
+      </div>
+      <div class="card">
+        <div>
+          <div class="stat">14/14 · 9/10 Adversarial</div>
+          <h3>2. 2+ MB Python Pipeline (1,341 Inputs)</h3>
+          <p>7 real production bugs fixed single-shot across a multi-module repo, audited against 1,341 cached production inputs + 10 unseen adversarial edge cases.</p>
+        </div>
+        <a class="cta" href="/ai-eval/production-pipeline/">Read full corpus audit →</a>
+      </div>
+    </div>
+
+    <h2>Head-to-Head Summary</h2>
+    <table>
+      <thead>
+        <tr><th>Benchmark</th><th>Claude Opus 5.5 (High)</th><th>Gemini 4 Neon (High)</th><th>Key Finding</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="/ai-eval/backend-benchmarks/"><strong>5 Synthetic Backend Tasks</strong></a></td>
+          <td><span class="badge">50 / 50 (100%)</span></td>
+          <td><span class="badge">50 / 50 (100%)</span></td>
+          <td>Full quality parity across concurrency, security, binary parsing &amp; financial math.</td>
+        </tr>
+        <tr>
+          <td><a href="/ai-eval/production-pipeline/"><strong>2+ MB Pipeline — Holdout Suite</strong></a></td>
+          <td><span class="badge">14 / 14 (100%)</span></td>
+          <td><span class="badge">14 / 14 (100%)</span></td>
+          <td>Both resolved all 7 visible + unseen holdout regressions from a 1/14 baseline.</td>
+        </tr>
+        <tr>
+          <td><a href="/ai-eval/production-pipeline/"><strong>2+ MB Pipeline — Adversarial (10)</strong></a></td>
+          <td><strong>9 / 10</strong> *(missed A2)*</td>
+          <td><strong>9 / 10</strong> *(missed A4)*</td>
+          <td>Both beat production <code>HEAD</code> (4/10) with <strong>non-overlapping blind spots</strong>.</td>
+        </tr>
+        <tr>
+          <td><a href="/ai-eval/production-pipeline/"><strong>1,341 Real Inputs Corpus Sweep</strong></a></td>
+          <td>4 SVG overlaps · 0 OOB</td>
+          <td><strong>3 SVG overlaps</strong> · 0 OOB</td>
+          <td>Zero render/KaTeX errors; broken splits dropped 114 → 7; Neon had fewer overlaps.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Why This Supports a Multi-Model Stack</h2>
+    <ul>
+      <li><strong>No quality loss switching primary driver to Gemini 4 Neon:</strong> Ties Opus 5.5 across 64 black-box checks and edges it out on live SVG layout collisions, without Opus rate-limit walls on long debugging sessions.</li>
+      <li><strong>Complementary blind spots justify pairing with Claude:</strong> On unseen adversarial inputs, the single failure for Claude (Arabic interval parsing) was solved cleanly by Neon, and Neon's single failure (tight exponent lists) was solved cleanly by Claude.</li>
+    </ul>
+  </main>
+</body>
+</html>

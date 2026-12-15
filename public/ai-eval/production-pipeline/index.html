@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Experiment 2: 2+ MB Production Python Pipeline · Raphael Fakhri</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#141413; --muted:#5b5953; --rule:#e5e3dc; --accent:#9a6b3b; --bg:#f4f3ef; --tint:#faf9f6; --ok:#1f6f43; --warn:#9a3412; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
+  .topbar { max-width:900px; margin:1.25rem auto 0; padding:0 .5rem; display:flex; justify-content:space-between; font-size:.86rem; }
+  .topbar a { color:var(--muted); text-decoration:none; }
+  .topbar a:hover { color:var(--ink); }
+  .page { max-width:900px; margin:.75rem auto 2.5rem; background:#fff; padding:2.5rem 2.9rem; box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.04); border-radius:8px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  h1 { font-size:1.8rem; letter-spacing:-.02em; margin:0; line-height:1.15; }
+  .sub { color:var(--muted); margin:.4rem 0 1.4rem; font-size:.94rem; }
+  h2 { font-size:.76rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:1.8rem 0 .7rem; padding-bottom:.3rem; border-bottom:1px solid var(--rule); }
+  table { width:100%; border-collapse:collapse; font-size:.89rem; margin:.6rem 0; }
+  th { text-align:left; font-weight:600; color:var(--muted); border-bottom:1.5px solid var(--rule); padding:.55rem .55rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; }
+  td { padding:.65rem .55rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .num { text-align:right; white-space:nowrap; }
+  .badge { display:inline-block; background:#edf7f1; color:var(--ok); font-weight:600; font-size:.82rem; padding:.1rem .45rem; border-radius:999px; }
+  .miss { display:inline-block; background:#fef2f2; color:var(--warn); font-weight:600; font-size:.82rem; padding:.1rem .45rem; border-radius:999px; }
+  .box { border:1px solid var(--rule); border-radius:8px; padding:1rem 1.2rem; margin:.85rem 0; background:var(--tint); }
+  .box h3 { margin:0 0 .35rem; font-size:1rem; }
+  .box p { margin:.25rem 0; color:var(--muted); font-size:.9rem; }
+  @media (max-width:680px) { .page { margin:.5rem; padding:1.5rem 1.25rem; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/ai-eval/">← Back to AI Evaluation</a>
+    <a href="/ai-eval/backend-benchmarks/">Prev: Experiment 1 (Backend Benchmarks)</a>
+  </div>
+  <main class="page">
+    <h1>Experiment 2: 2+ MB Production Python Pipeline</h1>
+    <p class="sub"><strong>Result: 14/14 Holdout · 9/10 Adversarial · 1,341 Real Production Inputs</strong></p>
+
+    <h2>Protocol</h2>
+    <ul>
+      <li><strong>Real codebase, zero employer code:</strong> A personal 2+ MB multi-module Python STEM rendering, symbolic verification (SymPy), and SVG charting pipeline reset to an earlier production commit (<code>eb39e22</code>) containing 7 real bug classes.</li>
+      <li><strong>Single-shot autonomous runs:</strong> Both <strong>Claude Opus 5.5 (High)</strong> and <strong>Gemini 4 Neon (High)</strong> received the exact same bug dossier and 7 failing examples in isolated git copies.</li>
+      <li><strong>Three-layer independent grading:</strong> (1) 14 visible + hidden holdout regression checks, (2) 10 unseen adversarial torture cases, and (3) a full sweep across all <strong>1,341 real cached production inputs</strong>.</li>
+    </ul>
+
+    <h2>Head-to-Head Scorecard (vs. Baseline &amp; Human-Iterated HEAD)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th class="num">Baseline (eb39e22)</th>
+          <th class="num">Production HEAD</th>
+          <th class="num">Claude Opus 5.5</th>
+          <th class="num">Gemini 4 Neon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Calibrated Holdout Suite (14 checks)</strong></td>
+          <td class="num">1 / 14</td>
+          <td class="num">14 / 14</td>
+          <td class="num"><span class="badge">14 / 14</span></td>
+          <td class="num"><span class="badge">14 / 14</span></td>
+        </tr>
+        <tr>
+          <td><strong>Unseen Adversarial Torture Suite (10 checks)</strong></td>
+          <td class="num">3 / 10</td>
+          <td class="num">4 / 10</td>
+          <td class="num"><span class="badge">9 / 10</span></td>
+          <td class="num"><span class="badge">9 / 10</span></td>
+        </tr>
+        <tr>
+          <td><strong>SVG Chart Label Overlaps (136 real charts)</strong></td>
+          <td class="num">19</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="num"><span class="badge">3 (best)</span></td>
+        </tr>
+        <tr>
+          <td><strong>SVG Out-of-Bounds Clipped Labels</strong></td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="num"><span class="badge">0</span></td>
+          <td class="num"><span class="badge">0</span></td>
+        </tr>
+        <tr>
+          <td><strong>Broken Sentence Dot-Splits (1,341 inputs)</strong></td>
+          <td class="num">114</td>
+          <td class="num">7</td>
+          <td class="num"><span class="badge">7</span></td>
+          <td class="num"><span class="badge">7</span></td>
+        </tr>
+        <tr>
+          <td><strong>Render / KaTeX Errors (1,341 inputs)</strong></td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>The 7 Production Bug Classes Resolved (14 / 14 Both Models)</h2>
+    <ol>
+      <li><strong>Literal newline leaks:</strong> Converted leaked <code>\n</code> tokens in HTML answers while preserving LaTeX commands like <code>\neq</code> and <code>\nu</code>.</li>
+      <li><strong>Open-interval splitting:</strong> Prevented European open intervals (<code>[0 ; +∞[</code>, <code>]−∞ ; 0]</code>) from corrupting multi-part answer segmentation.</li>
+      <li><strong>Sentence boundary collisions:</strong> Kept sentence-ending identifiers (<code>Point A. 2)</code>) intact while preserving structural sub-part splits (<code>A.2)</code>, <code>I-2)</code>).</li>
+      <li><strong>Decimal exponents in KaTeX:</strong> Braced multi-char decimal exponents (<code>e^1.5</code>, <code>10^2.6</code>, <code>e^0,5</code>) cleanly.</li>
+      <li><strong>Chemistry log<sub>10</sub> SymPy verification:</strong> Resolved base-10 pH logarithm checks without breaking natural-log or wrong-answer guards.</li>
+      <li><strong>Dense SVG chart collision avoidance:</strong> Eliminated 18px label overlaps and left-edge y-axis label clipping across unseen dense physics/math plots.</li>
+      <li><strong>Symbolic deduplication &amp; exact extraction:</strong> Deduplicated echoed values/tuples without breaking fractions (<code>1/2 = 0,5</code>) and extracted period-ended roots/π/Unicode superscripts.</li>
+    </ol>
+
+    <h2>Complementary Blind Spots on Unseen Adversarial Edge Cases</h2>
+    <div class="box">
+      <h3>Why Pairing Neon + Claude Beats Either Model Alone</h3>
+      <p><span class="miss">Claude missed A2</span> — Arabic semicolon open interval (<code>]−∞ ؛ 0] و [1 ؛ +∞[</code>) broke answer segmentation. <strong>Gemini 4 Neon passed A2 cleanly.</strong></p>
+      <p><span class="miss">Neon missed A4</span> — Tight comma-separated exponent list (<code>1^2,2^2,3^2</code>) was over-braced. <strong>Claude Opus 5.5 passed A4 cleanly.</strong></p>
+      <p>Together, a dual-model workflow covers <strong>10 / 10</strong> adversarial edge cases — far ahead of both single models and the human-iterated production baseline (<strong>4 / 10</strong>).</p>
+    </div>
+  </main>
+</body>
+</html>
